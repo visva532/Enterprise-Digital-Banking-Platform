@@ -1768,6 +1768,35 @@ td,
   border-radius: 8px;
   color: #ffffff;
 }
+.password-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.password-input-wrapper input {
+  width: 100%;
+  padding-right: 45px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #0fce16;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+}
+
+.password-toggle:hover {
+  color: #222;
+}
+
 
 .auth-card input:focus {
   border-color: var(--brand);
@@ -2044,4 +2073,63 @@ td,
 .form-card .btn-primary {
   background: linear-gradient(135deg, #e2c16f, #b58a35);
   color: #111111 !important;
+}
+/* =====================================================
+   PASSWORD EYE ICON VISIBILITY FIX
+   ===================================================== */
+
+.auth-card .password-input-wrapper {
+  position: relative !important;
+  width: 100%;
+}
+
+.auth-card .password-input-wrapper input {
+  width: 100%;
+  padding-right: 50px !important;
+}
+
+.auth-card .password-toggle {
+  position: absolute !important;
+  top: 50% !important;
+  right: 10px !important;
+  transform: translateY(-50%) !important;
+
+  width: 34px !important;
+  height: 34px !important;
+  min-height: 34px !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  padding: 5px !important;
+  margin: 0 !important;
+
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+
+  color: #148240 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+
+  cursor: pointer !important;
+  z-index: 10 !important;
+}
+
+.auth-card .password-toggle svg {
+  display: block !important;
+  width: 21px !important;
+  height: 21px !important;
+  color: #e4c16d !important;
+  stroke: #e4c16d !important;
+}
+
+.auth-card .password-toggle:hover {
+  color: #8a0c0c !important;
+  background: transparent !important;
+}
+
+.auth-card .password-toggle:hover svg {
+  stroke: #931717 !important;
 }

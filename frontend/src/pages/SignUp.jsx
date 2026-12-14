@@ -14,6 +14,9 @@ export const PENDING_PROFILE_KEY = "fincore_pending_profile";
 export default function SignUp() {
   const navigate = useNavigate();
 
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
   const [form, setForm] = useState({
     name: "",
     phone: "",
@@ -207,18 +210,32 @@ export default function SignUp() {
                   Password
                 </label>
 
-                <input
-                  id="signup-password"
-                  name="password"
-                  type="password"
-                  placeholder="At least 8 characters"
-                  value={form.password}
-                  onChange={handleChange}
-                  autoComplete="new-password"
-                  minLength={8}
-                  maxLength={64}
-                  required
-                />
+                <div className="password-input-wrapper">
+                  <input
+                    id="signup-password"
+                    name="password"
+                    type={showPassword ? "text" : "password"}
+                    placeholder="At least 8 characters"
+                    value={form.password}
+                    onChange={handleChange}
+                    autoComplete="new-password"
+                    minLength={8}
+                    maxLength={64}
+                    required
+                  />
+
+                  <button
+                    type="button"
+                    className="password-toggle"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                  >
+                    <Icon
+                      name={showPassword ? "eye-off" : "eye"}
+                      size={19}
+                    />
+                  </button>
+                </div>
 
                 <span className="hint">
                   Must contain at least one letter and one number.
@@ -230,16 +247,30 @@ export default function SignUp() {
                   Confirm password
                 </label>
 
-                <input
-                  id="signup-confirm"
-                  name="confirmPassword"
-                  type="password"
-                  placeholder="Re-enter your password"
-                  value={form.confirmPassword}
-                  onChange={handleChange}
-                  autoComplete="new-password"
-                  required
-                />
+                <div className="password-input-wrapper">
+                  <input
+                    id="signup-confirm"
+                    name="confirmPassword"
+                    type={showConfirmPassword ? "text" : "password"}
+                    placeholder="Re-enter your password"
+                    value={form.confirmPassword}
+                    onChange={handleChange}
+                    autoComplete="new-password"
+                    required
+                  />
+
+                  <button
+                    type="button"
+                    className="password-toggle"
+                    onClick={() => setShowConfirmPassword((prev) => !prev)}
+                    aria-label={showConfirmPassword ? "Hide password" : "Show password"}
+                  >
+                    <Icon
+                      name={showConfirmPassword ? "eye-off" : "eye"}
+                      size={19}
+                    />
+                  </button>
+                </div>
               </div>
 
               <button
