@@ -2,8 +2,8 @@ spring:
   mail:
     host: smtp.gmail.com
     port: 587
-    username: ${MAIL_USERNAME}
-    password: ${MAIL_PASSWORD}
+    username: fincorenexus2@gmail.com
+    password: "cyzlpttjqoqvhfab"
     properties:
       mail:
         smtp:
@@ -17,4 +17,4 @@ spring:
 
 app:
   mail:
-    from: ${MAIL_USERNAME}
+    from: fincorenexus2@gmail.com

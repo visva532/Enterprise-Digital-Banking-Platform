@@ -30,16 +30,28 @@ public class EmailService {
 
     @Async
     public void sendOtp(String to, String otp, long expiryMinutes) {
-        String intro = "Use this one-time password (OTP) to confirm your KYC application.";
-        String body = "<p>" + intro + "</p>"
-                + "<p style=\"font-size:30px;letter-spacing:8px;font-weight:bold;margin:16px 0\">" + otp + "</p>"
-                + "<p>This OTP is valid for " + expiryMinutes + " minutes. Never share it with anyone.</p>"
-                + "<p style=\"color:#6b7280;font-size:13px\">If you did not request this, you can safely ignore this email.</p>";
-        String text = intro + "\n\nYour OTP: " + otp + "\nValid for " + expiryMinutes
-                + " minutes. Never share it with anyone.";
-        send(to, "Confirm your KYC application", layout("Confirm your KYC application", body), text);
-    }
 
+        String intro = "Use this one-time password (OTP) to confirm your KYC application.";
+
+        String body = "<p>" + intro + "</p>"
+                + "<p style=\"font-size:30px;letter-spacing:8px;font-weight:bold;margin:16px 0\">"
+                + otp + "</p>"
+                + "<p>This OTP is valid for " + expiryMinutes
+                + " minutes. Never share it with anyone.</p>"
+                + "<p style=\"color:#6b7280;font-size:13px\">"
+                + "If you did not request this, you can safely ignore this email.</p>";
+
+        String text = intro + "\n\nYour OTP: " + otp
+                + "\nValid for " + expiryMinutes
+                + " minutes. Never share it with anyone.";
+
+        sendOtpEmail(
+                to,
+                "Confirm your KYC application",
+                layout("Confirm your KYC application", body),
+                text
+        );
+    }
     @Async
     public void sendUnderReview(String to, String name) {
         notice(to, "Your KYC application is under review", "KYC under review", name,
@@ -97,6 +109,37 @@ public class EmailService {
             log.info("Email sent: {}", subject);
         } catch (Exception e) {
             log.error("Failed to send email '{}' to {}", subject, to, e);
+        }
+    }
+    private void sendOtpEmail(
+            String to,
+            String subject,
+            String html,
+            String text) {
+
+        try {
+            MimeMessage message = mailSender.createMimeMessage();
+
+            MimeMessageHelper helper =
+                    new MimeMessageHelper(message, true, "UTF-8");
+
+            helper.setFrom(from, "FinCore Nexus");
+            helper.setTo(to);
+            helper.setSubject(subject);
+            helper.setText(text, html);
+
+            mailSender.send(message);
+
+            log.info("KYC OTP email successfully sent to {}", to);
+
+        } catch (Exception e) {
+
+            log.error("KYC OTP email delivery failed for {}", to, e);
+
+            throw new IllegalStateException(
+                    "Unable to send KYC verification email. Please try again.",
+                    e
+            );
         }
     }
 
